@@ -1,0 +1,53 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build LeanSolid at the pinned commit
+        run: |
+          set -euo pipefail
+          git clone https://github.com/AI4Solid/LeanSolid.git "$RUNNER_TEMP/LeanSolid"
+          cd "$RUNNER_TEMP/LeanSolid"
+          git checkout --detach 004f152d90463b6fc9932b7edadf3b8eefdae588
+          lake exe cache get
+          lake build LeanSolid
+      - name: Compile all files and check the axioms
+        run: |
+          set -euo pipefail
+          bash lean/check.sh "$RUNNER_TEMP/LeanSolid" 2>&1 | tee "$RUNNER_TEMP/check.log"
+          grep -q "files compiled: 66 of 66" "$RUNNER_TEMP/check.log"
+          if grep -q sorryAx "$RUNNER_TEMP/check.log"; then exit 1; fi
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' "$RUNNER_TEMP/check.log")" = 8
+
+  numerics:
+    name: Floating-point checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python checks/check_open_range.py

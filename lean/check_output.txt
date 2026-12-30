@@ -1,0 +1,77 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ok base/Convolve.lean
+ok base/Base.lean
+ok base/Contact.lean
+ok base/Harmonic.lean
+ok base/Exist.lean
+ok base/Lines.lean
+ok base/Volume.lean
+ok base/Sep.lean
+ok base/Uniqueness.lean
+ok base/Pull.lean
+ok base/WeakConstantStrain.lean
+ok base/John.lean
+ok base/Integrated.lean
+ok base/Kernels.lean
+ok base/PoleFix.lean
+ok Cone.lean
+ok base/Derivatives.lean
+ok base/KernelBridge.lean
+ok Scale.lean
+ok base/RotatedEllipsoid.lean
+ok GapCore.lean
+ok Zyg.lean
+ok base/InteriorAffine.lean
+ok Growth.lean
+ok base/EndToEnd.lean
+ok base/MainTheorem.lean
+ok Grad.lean
+ok base/Rigidity.lean
+ok Limit.lean
+ok GapField.lean
+ok Shape.lean
+ok Blow.lean
+ok Sign.lean
+ok MaxP.lean
+ok GapFinal.lean
+ok GapMain.lean
+ok Newton.lean
+ok Pot.lean
+ok Link.lean
+ok Theta.lean
+ok Energy.lean
+ok Rot.lean
+ok Plane.lean
+ok Conf.lean
+ok Ell.lean
+ok Aff.lean
+ok Weak.lean
+ok Focal.lean
+ok Nondeg.lean
+ok Hold.lean
+ok Fill.lean
+ok Step.lean
+ok Layer.lean
+ok Match.lean
+ok Crit.lean
+ok Near.lean
+ok Close.lean
+ok Norm.lean
+ok Iso.lean
+ok Past.lean
+ok PosA.lean
+ok MExist.lean
+ok MUniq.lean
+ok MFin.lean
+ok Read.lean
+ok Main.lean
+files compiled: 66 of 66
+'WholeV4.gap_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeV4.isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeV4.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeV4.focal_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeV4.matched_ellipsoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenRange.focal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenRange.TT_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenRange.IsMatched.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+done

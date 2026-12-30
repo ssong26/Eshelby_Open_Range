@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\bOm}{\overline{\Omega}}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Sp}{\mathbb S^2}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+\title{The strong Eshelby conjecture for eigenstresses with two equal principal values: estimates in the open range}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+A bounded connected inclusion in an infinite homogeneous isotropic elastic solid carries a uniform eigenstress with principal values $k_1=k_2\ne k_3$, and the induced strain is uniform inside the inclusion. Must the inclusion be an ellipsoid? With $c=k_1(1-2\nu)/(k_3-k_1)$, the answer is known to be yes for $c\le-1$ and for $c\ge\frac12$. We prove three results in the remaining range $-1<c<\frac12$, none of which assumes any symmetry of the inclusion. (i) The volume between the inclusion and its smallest enclosing ellipsoid is bounded explicitly. For inclusions of bounded aspect ratio, relative to the volume of the inclusion, it is $O((1+c)^{5/2})$ as $c\to-1$ and $O((\frac12-c)^2)$ as $c\to\frac12$. (ii) For $c<0$, a Lipschitz inclusion with uniform strain that differs from an ellipsoid, possibly triaxial and tilted, by a sufficiently small volume is itself an ellipsoid. For smooth perturbations, local rigidity near ellipsoids had been announced before; here closeness is measured by volume alone, and the admissible relative volume is a negative power of the aspect ratio. (iii) Consequently the conjecture holds beyond the endpoint $c=-1$: there is an absolute constant $\varepsilon_0>0$ such that a Lipschitz inclusion with uniform strain is an ellipsoid if $-1<c<-1+\varepsilon_0\Lambda^{-12}$, where $\Lambda$ is the diameter divided by the cube root of the volume. The conjecture itself remains open for $-1<c<\frac12$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+Eshelby \cite{Eshelby} showed that a uniform eigenstrain in an ellipsoidal inclusion induces a uniform strain inside it. The strong Eshelby conjecture is the converse for a single eigenstrain: if one nonzero uniform eigenstrain induces a uniform strain in a bounded connected inclusion, the inclusion is an ellipsoid. For isotropic solids in three dimensions the conjecture is known when the three principal values of the eigenstress are all equal \cite{KM,Liu}, and when they are all distinct \cite{ACKLM}, there for simply connected Lipschitz domains and in terms of the eigenvalues of the interior strain in an equivalent transmission problem. The case of exactly two equal values is treated under additional constraints in \cite{YHW}. It is open in general and is listed as problem PC-90197 in \cite{PC2021}.
+
+Let $\Om\subset\R^3$ be a nonempty bounded connected open set in an infinite homogeneous isotropic solid with shear modulus $\mu>0$ and Poisson's ratio $\nu\in(-1,\frac12)$. The eigenstress is $\sigma^*=\operatorname{diag}(k_1,k_1,k_3)$ with $k_1\neq k_3$, and $u\in L^6(\R^3;\R^3)$ with $\nabla u\in L^2$ is the solution of $\operatorname{div}(\mathbb C:\nabla^su-\sigma^*\chi_\Om)=0$ in $\R^3$. Put
+\begin{equation}\label{c}
+c=\frac{k_1(1-2\nu)}{k_3-k_1}.
+\end{equation}
+We say that \emph{$\Om$ has uniform strain} if $\nabla^su$ is constant almost everywhere in $\Om$. No relation between the $x_3$-axis and the geometry of $\Om$ is assumed. An \emph{ellipsoid} is an open solid ellipsoid with arbitrary centre and axes.
+
+In \cite{Song} it was shown that if $\Om$ has uniform strain and $c\le-1$ or $c\ge\frac12$, then $\Om$ is an ellipsoid up to a null set, and exactly an ellipsoid if $\Om$ is a Lipschitz domain. The present paper concerns
+\[
+-1<c<\tfrac12 .
+\]
+For $k_1\ne0$ the part $-1<c<0$ is $k_3/k_1<2\nu$ and the part $0<c<\frac12$ is $k_3/k_1>3-4\nu$. The value $c=0$ is uniaxial eigenstress, $k_1=0$.
+
+\subsection{Results}
+Every bounded set with nonempty interior is contained in a unique closed ellipsoid of least volume; we call its interior the \emph{enclosing ellipsoid}. Let
+\[
+\Lambda=\frac{\diam\Om}{|\Om|^{1/3}} .
+\]
+This number is at least $(6/\pi)^{1/3}$. It is large exactly when $\Om$ is long, flat, or otherwise thin relative to its diameter.
+
+\begin{theorem}[Gap estimate]\label{thm:gap}
+Let $\Om$ be a nonempty bounded connected open set with uniform strain, let $-1<c<\frac12$, and let $E$ be its enclosing ellipsoid. Then
+\begin{align}
+\frac{|E\setminus\Om|}{|\Om|}&\le C_1\Lambda^{12}\,\delta^{5/2},&\delta&=\tfrac23(1+c),& C_1&=\tfrac{8\pi}3(648\pi^2)^{3/2},\label{C1}\\
+\frac{|E\setminus\Om|}{|\Om|}&\le C_2\Lambda^{33/2}\,\delta'^{\,2},&\delta'&=\tfrac23(\tfrac12-c),& C_2&=\tfrac{4\sqrt2\,\pi}3(648\sqrt3\,\pi^3)^{3/2}.\label{C2}
+\end{align}
+\end{theorem}
+No regularity of $\pd\Om$ is assumed. Sharper forms in terms of the axes of $E$ are given in Proposition~\ref{prop:gap}.
+
+\begin{theorem}[Isolation from non-ellipsoidal inclusions]\label{thm:iso}
+Let $c<0$. There is $\kappa=\kappa(c)>0$ with the following property. Let $E$ be an ellipsoid with $A=\diam E/|E|^{1/3}$, and let $\Om$ be a bounded connected Lipschitz domain with uniform strain. If
+\[
+|E\,\triangle\,\Om|\le\kappa\,A^{-18}\,|E| ,
+\]
+then $\Om$ is an ellipsoid. The constant $\kappa$ can be chosen nondecreasing in $|c|$.
+\end{theorem}
+
+\begin{theorem}[Beyond $c=-1$]\label{thm:past}
+There is an absolute constant $\varepsilon_0>0$ such that every bounded connected Lipschitz domain with uniform strain and
+\[
+-1<c<-1+\varepsilon_0\Lambda^{-12}
+\]
+is an ellipsoid.
+\end{theorem}
+Equivalently, a Lipschitz inclusion with uniform strain that is not an ellipsoid and has $-1<c<0$ must satisfy $\Lambda\ge(\varepsilon_0/(1+c))^{1/12}$. As $c\to-1$, possible counterexamples are confined to shapes of unbounded aspect ratio. The constants $\kappa$ and $\varepsilon_0$ could be computed by following the proof. We have not done so, and no optimality is claimed for the exponents.
+
+For $c<0$ we also obtain a criterion that involves no smallness. It uses the \emph{matched ellipsoid} of $\Om$, an ellipsoid that is determined by the interior field alone (Lemma~\ref{lem:match}).
+
+\begin{theorem}[Focal criterion]\label{thm:focal}
+Let $c<0$, let $\Om$ be a bounded connected Lipschitz domain with uniform strain, and let $E$ be its matched ellipsoid. If $\bOm$ contains the focal set of $E$, then $\Om=E$.
+\end{theorem}
+The focal set of an ellipsoid with semi-axes $a_1\ge a_2\ge a_3$ is the solid ellipse with semi-axes $\sqrt{a_1^2-a_3^2}$ and $\sqrt{a_2^2-a_3^2}$ in the plane of the two longer axes. It is a segment or a point if the ellipsoid is prolate or a ball.
+
+\subsection{Relation to earlier work}\label{sec:prior}
+We compare with the results that we know of. Some are public research notes or platform submissions that have not been peer reviewed, and we say so.
+\begin{itemize}
+\item \emph{Outside the open range.} Qian \cite{PC2429} proved rigidity for $c\le-1$ and $c\ge\frac12$ under the assumption that the interior displacement gradient equals that of an ellipsoid. That assumption was removed in \cite{Song} by means of the enclosing ellipsoid. Theorem~\ref{thm:gap} starts from the identity \eqref{T} of \cite{Song}, whose kernel is Qian's.
+\item \emph{Near ellipsoids.} The proposers of the problem, Zhang and Cui, announced with it \cite{PC2021} that rigidity holds near every fixed ellipsoid, except possibly for countably many values of $c$, all in $(0,1)$. For $c<0$ this already covers every ellipsoid, triaxial and tilted ones included, for smooth small perturbations. In \cite{PC2398} they proved quantitative stability in $C^4$ neighbourhoods of every spheroid with axis $e_3$ for $c\ne0$, of generic ellipsoids for $c\neq0$, and of every ellipsoid for $c=0$. What Theorem~\ref{thm:iso} adds for $c<0$ is that closeness is measured by volume alone, that the boundary is only assumed to be Lipschitz, and that the size of the neighbourhood is an explicit power of the aspect ratio. These three points are what the proof of Theorem~\ref{thm:past} needs. For $0\le c<\frac12$ we have nothing to add near ellipsoids.
+\item \emph{Candidate results for $c<0$.} Two working notes in \cite{DY} announce more. The note \texttt{local\_all.md} announces isolation in a Wasserstein distance for all $c$, uniformly for bounded aspect ratio. The note \texttt{negative\_reduction.md} announces that for $c\le-c_0<0$ the aspect ratio of non-ellipsoidal inclusions with uniform strain is bounded, and that their distance from ellipsoids has a positive lower bound, both depending only on $c_0$. For $c$ away from $0$ this would be stronger than Theorem~\ref{thm:iso}. Several steps in these notes are cited from notes that are not public, so we could not check them. Our proofs are independent of them.
+\item \emph{Tools for $c<0$.} The positivity of $\Theta_E$ outside an ellipsoid (Lemma~\ref{lem:sect}) was proved in \cite[Theorem 2A]{PC2429}; we give a shorter proof. A conditional energy comparison, for an inclusion whose Hessian is assumed to match that of an ellipsoid, is in \cite[Theorem 2B]{PC2429}. Here no matching is assumed, because Lemma~\ref{lem:match} constructs the matched ellipsoid. The sign $\pd_3w\le0$ for Lipschitz domains (Lemma~\ref{lem:sign}) is contained in a stronger gradient bound in \cite[\texttt{AXISYMMETRIC\_RIGIDITY.md}, Section 2]{DY} of 26 December 2026, and was proved again by Ma \cite{PC12993}, whose blow-up argument we follow in a simplified form.
+\item \emph{Under symmetry.} A public working note \cite[\texttt{CAPACITY\_INERTIA.md}]{DY}, described there as not independently verified and in part dependent on notes that are not public, gives a proof that for $-1<c\le0$ an inclusion with uniform strain that is symmetric about a horizontal plane is an ellipsoid. For such inclusions this would be much stronger than our theorems. It does not apply without the symmetry. By \cite{PC12993}, the symmetry holds exactly when $e_3$ is a principal axis of inertia of $\Om$, and a tilted ellipsoid does not have it. The note \texttt{AXISYMMETRIC\_RIGIDITY.md} in \cite{DY} contains a draft proof, for all $c$, for inclusions that are rotationally symmetric about a line parallel to $e_3$. For $c\notin(0,1)$, \cite{PC2021} announces that this symmetry follows if the centred second moment matrix of $\Om$ is invariant under rotations about $e_3$.
+\item \emph{Dilatational eigenstrain.} Ni \cite{Ni} studies quantitative stability for purely dilatational eigenstrain, where approximate uniformity of the strain controls the distance from ellipsoids. Here the strain is exactly uniform and the small parameter is the distance of $c$ from an endpoint.
+\end{itemize}
+In a limited search of the literature and of the platform cited above we have not found Theorems \ref{thm:gap}--\ref{thm:focal}.
+
+\subsection{Idea of the proofs}
+The proof in \cite{Song} yields an identity in which the gap $E\setminus\Om$ is integrated against a positive weight times $1-2c-3t$, where $t$ is the squared cosine of the angle between the $x_3$-axis and the line from a contact point to a point of the gap. For $c$ slightly larger than $-1$ this factor is negative only when that line is nearly vertical. Such directions form a thin double cone. They can balance the positive part only if the gap is small, which is Theorem~\ref{thm:gap}.
+
+For $c<0$ the second-order operator $T$ behind the problem is positive. The field $\Theta_\Om=T\chi_\Om+q$, with a quadratic $q$, vanishes in $\Om$ and is subharmonic in $\R^3$. An energy identity compares $\Om$ with its matched ellipsoid, and the only term of unknown sign is the integral of $\Theta_\Om$ over that ellipsoid. The mean value property for confocal ellipsoids gives it the right sign if $\bOm$ contains the focal set. When $\Om$ is close in volume to some ellipsoid, a nondegeneracy estimate shows that $\Om$ fills this ellipsoid except near its boundary, and a stability estimate shows that the matched ellipsoid is nearby. The focal set is then contained in $\Om$. Theorem~\ref{thm:past} combines the two parts.
+
+\subsection{Limits}\label{sec:limits}
+The conjecture remains open for $-1<c<\frac12$ in general. For $-1<c<0$, Theorem~\ref{thm:past} excludes neither elongated nor flat inclusions, and Theorem~\ref{thm:iso} excludes no inclusion far from all ellipsoids. The constant $\kappa(c)$ obtained here tends to $0$ as $c\to0^-$. For $0<c<\frac12$ only Theorem~\ref{thm:gap} applies, and it gives closeness to an ellipsoid, not equality. Near spheroids with axis $e_3$ the linearised problem is degenerate for certain $c\in(0,\frac12)$ \cite{PC2398}, so an argument based on a positive operator cannot be expected to extend to all of that range. Local rigidity still holds in these cases, but its proof in \cite{PC2398} is of second order and gives a weaker stability estimate, of exponent $\frac12$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Reduction to two potentials}
+For bounded $\rho$ with compact support let
+\[
+N\rho(x)=-\frac1{4\pi}\int\frac{\rho(y)}{|x-y|}\dd y,\qquad H\rho(x)=-\frac1{8\pi}\int|x-y|\rho(y)\dd y,
+\]
+so that $\Delta N\rho=\rho$ and $\Delta H\rho=N\rho$, and let $F\rho=\pd_3N\rho$, $K\rho=\pd_{33}H\rho-cN\rho$. By \cite[Lemmas 2 and 3]{Song}, the functions $F\rho$ and $\nabla K\rho$ are continuous, and if $\Om$ has uniform strain, then
+\begin{equation}\label{red}
+F\chi_\Om\ \text{is an affine function in }\Om,\qquad K\chi_\Om\ \text{is a quadratic polynomial in }\Om .
+\end{equation}
+Since $\Om$ is connected, each is a single polynomial on all of $\Om$. This holds for every real $c$.
+
+\subsection{The contact identity}
+Let $E$ be the enclosing ellipsoid of $\Om$, with centre at the origin, $\overline E=\{x\cdot G^{-1}x\le1\}$. By \cite[Lemma 4]{Song} there are finitely many contact points $p_i\in\pd\Om\cap\pd E$ and weights $\alpha_i>0$ with
+\begin{equation}\label{john}
+\sum\alpha_i=1,\qquad\sum\alpha_ip_i=0,\qquad\sum\alpha_i\,p_i\otimes p_i=\tfrac13G .
+\end{equation}
+Put $n_i=G^{-1}p_i$ and $t_i(y)=(p_{i,3}-y_3)^2/|p_i-y|^2$. If $\Om$ has uniform strain, then
+\begin{equation}\label{T}
+\sum_i\alpha_i\int_{E\setminus\Om}\frac{n_i\cdot(p_i-y)}{|p_i-y|^3}\,\bigl(1-2c-3t_i(y)\bigr)\dd y=0 .
+\end{equation}
+This is \cite[eq.~(6)]{Song}. In that paper the range of $c$ is used only after this identity, to determine the sign of the last factor, so \eqref{T} holds for every real $c$.
+
+\subsection{The operator $T$ and plane sections}
+For $c<0$ let
+\[
+\gamma=\frac1{|c|},\qquad T\rho=\frac1cK\rho .
+\]
+In Fourier variables $T$ is multiplication by $(1+\gamma\,\xi_3^2/|\xi|^2)|\xi|^{-2}$. It is convolution with
+\begin{equation}\label{kernel}
+k(z)=\frac1{4\pi|z|}\Bigl[1+\frac\gamma2\Bigl(1-\frac{z_3^2}{|z|^2}\Bigr)\Bigr],\qquad \frac1{4\pi|z|}\le k(z)\le\frac{1+\gamma}{4\pi|z|}.
+\end{equation}
+Hence for bounded $\sigma$ with compact support
+\begin{equation}\label{pos}
+\langle\sigma,T\sigma\rangle:=\int\sigma\,T\sigma\ge0,\quad\text{with equality only if }\sigma=0\text{ a.e.}
+\end{equation}
+Write $m(\omega)=1+\gamma\omega_3^2$ for $\omega\in\Sp$. For a symmetric positive definite matrix $G$ let
+\begin{gather*}
+\Phi(G)=\int_{\Sp}\frac{m(\omega)}{(\omega\cdot G\omega)^{1/2}}\dd\omega,\qquad
+\tau_G=\frac{\sqrt{\det G}}{8\pi}\,\Phi(G),\\
+P_G=\frac{\sqrt{\det G}}{4\pi}\int_{\Sp}\frac{m(\omega)\,\omega\otimes\omega}{(\omega\cdot G\omega)^{3/2}}\dd\omega=-\frac{\sqrt{\det G}}{2\pi}\nabla\Phi(G).
+\end{gather*}
+Note that $P_{\lambda G}=P_G$ and $\tau_{\lambda G}=\lambda\tau_G$ for $\lambda>0$.
+
+\begin{lemma}\label{lem:sect}
+Let $E=\{x\cdot G^{-1}x<1\}$. For every $x\in\R^3$,
+\begin{equation}\label{TE}
+T\chi_E(x)=\tau_G-\tfrac12x\cdot P_Gx+\frac{\sqrt{\det G}}{8\pi}\int_{\Sp}\frac{m(\omega)}{(\omega\cdot G\omega)^{1/2}}\Bigl(\frac{(\omega\cdot x)^2}{\omega\cdot G\omega}-1\Bigr)_+\dd\omega .
+\end{equation}
+The last term is nonnegative, and it is zero for $x\in\overline E$.
+\end{lemma}
+\begin{proof}
+For a bounded open set $D$ let $a_D(\omega,\sigma)$ be the area of the plane section $D\cap\{y\cdot\omega=\sigma\}$. We claim that for every $x$
+\begin{equation}\label{sect}
+T\chi_D(x)=\frac1{8\pi^2}\int_{\Sp}m(\omega)\,a_D(\omega,\omega\cdot x)\dd\omega .
+\end{equation}
+In the plane through $x$ normal to $\omega$ we use polar coordinates $y=x+\varrho v$ with centre $x$, where $v$ is a unit vector with $v\cdot\omega=0$. All integrands are nonnegative, so by Tonelli's theorem we may integrate over $\omega$ first, for fixed $v$. The pairs of orthogonal unit vectors $(\omega,v)$ carry a rotation-invariant measure that is symmetric in $\omega$ and $v$, so the right-hand side of \eqref{sect} is
+\[
+\frac1{8\pi^2}\int_{\Sp}\int_0^\infty\chi_D(x+\varrho v)\,\varrho\dd\varrho\Bigl(\int_{\omega\perp v}m(\omega)\dd\phi\Bigr)\dd v,
+\]
+where $\phi$ is the angle on the unit circle normal to $v$. The average of $\omega_3^2$ over this circle is $\frac12(1-v_3^2)$, so the inner integral is $2\pi[1+\frac\gamma2(1-v_3^2)]$. With $z=\varrho v$ and $\mathrm dz=\varrho^2\dd\varrho\dd v$ this becomes the integral of $\chi_D(x+z)k(z)$, with $k$ from \eqref{kernel}, and $k$ is even. This proves \eqref{sect}.
+
+For the ellipsoid, $a_E(\omega,\sigma)=\pi\sqrt{\det G}\,h^{-1}(1-\sigma^2/h^2)_+$ with $h=(\omega\cdot G\omega)^{1/2}$: this is clear for the unit ball, and the general case follows by the linear map $G^{1/2}$. Inserting $(1-r)_+=1-r+(r-1)_+$ in \eqref{sect} gives \eqref{TE}. If $x\in\overline E$, then $(\omega\cdot x)^2\le\omega\cdot G\omega$ for all $\omega$ by the Cauchy--Schwarz inequality.
+\end{proof}
+
+\section{The gap estimate}\label{sec:gap}
+\begin{proposition}\label{prop:gap}
+Under the hypotheses of Theorem~\ref{thm:gap}, let $a$ and $s$ be the largest and smallest semi-axes of $E$, $\ell=2a$ and $g=G_{11}+G_{22}$. Then
+\begin{align}
+|E\setminus\Om|&\le\frac{8\pi}3\,\delta\Bigl[\frac{72\,\delta\,\ell^5}{s\,g}\Bigr]^{3/2},\label{B1}\\
+|E\setminus\Om|&\le\frac{4\sqrt2\,\pi}3\,\delta'^{1/2}\Bigl[\frac{72\,\delta'\,\ell^5}{s\,G_{33}}\Bigr]^{3/2}.\label{B2}
+\end{align}
+\end{proposition}
+\begin{proof}
+Let $D=E\setminus\Om$. For $y\in E$ write $q_i=G^{-1/2}p_i$ and $v=G^{-1/2}y$, so $|q_i|=1$ and $|v|<1$, and put
+\[
+b_i=n_i\cdot(p_i-y)=1-q_i\cdot v,\qquad R_i=|p_i-y|\le\ell .
+\]
+
+\emph{Step 1.} We have $b_i>0$, $|q_i-v|^2=1+|v|^2-2q_i\cdot v\le2b_i$, and
+\begin{equation}\label{b}
+b_i=q_i\cdot(q_i-v)\le|q_i-v|\le R_i/s .
+\end{equation}
+
+\emph{Step 2.} Let $\rho_i$ and $z_i$ be the lengths of the horizontal and vertical parts of $p_i-y$. We claim
+\begin{equation}\label{mom}
+\sum\alpha_ib_i\rho_i^2\ge\frac g{18},\qquad\sum\alpha_ib_iz_i^2\ge\frac{G_{33}}{18}.
+\end{equation}
+By \eqref{john}, $\sum\alpha_iq_i=0$ and $\sum\alpha_iq_i\otimes q_i=\frac13I$. So for a unit vector $e$, $\sum\alpha_i(e\cdot(q_i-v))^2=\frac13+(e\cdot v)^2$, and by Jensen's inequality $\sum\alpha_i(e\cdot(q_i-v))^4\ge\frac19$. Let $\Pi$ be the projection onto the first two coordinates. The matrix $\Pi G^{1/2}$ has singular values $\sigma_1,\sigma_2$ with $\sigma_1^2+\sigma_2^2=g$ and orthonormal right singular vectors $e^1,e^2$, so $\rho_i^2=\sum_k\sigma_k^2(e^k\cdot(q_i-v))^2$. With $b_i\ge\frac12|q_i-v|^2\ge\frac12(e^k\cdot(q_i-v))^2$ this gives the first inequality. The second follows in the same way from $z_i=|(G^{1/2}e_3)\cdot(q_i-v)|$ and $|G^{1/2}e_3|^2=G_{33}$.
+
+\emph{Step 3: proof of \eqref{B1}.} Let $w_i=1-t_i=\rho_i^2/R_i^2$. Since $1-2c-3t_i=3(w_i-\delta)$, identity \eqref{T} reads
+\[
+\int_DS\dd y=0,\qquad S=\sum_i\alpha_i\frac{b_i}{R_i^3}(w_i-\delta).
+\]
+Put $\beta=g/(36\ell^5)$. By \eqref{mom} and $R_i\le\ell$, $\sum\alpha_ib_iw_iR_i^{-3}\ge2\beta$. We have $w_i-\delta\ge\frac12w_i$ if $w_i\ge2\delta$, and $w_i-\delta\ge\frac12w_i-\delta$ otherwise. With $C_i=\{y:w_i(y)<2\delta\}$ and \eqref{b},
+\[
+S\ge\beta-\frac\delta s\sum_i\alpha_iR_i^{-2}\chi_{C_i}\quad\text{in }E .
+\]
+We integrate over $D$ and use $\sum\alpha_i=1$ to distribute $\frac\beta2|D|$ among the terms:
+\begin{equation}\label{split}
+\frac\beta2|D|\le\sum_i\alpha_i\int_{D\cap C_i}\Bigl(\frac\delta{sR_i^2}-\frac\beta2\Bigr)_+\dd y .
+\end{equation}
+The set $C_i$ is a vertical double cone with vertex $p_i$, symmetric about $p_i$, and $E$ lies in the half-space $n_i\cdot(p_i-y)>0$. So, seen from $p_i$, $E\cap C_i$ has solid angle at most half that of $C_i$, hence at most $\vartheta=4\pi\delta$. Indeed the half is $2\pi(1-\sqrt{1-2\delta})\le4\pi\delta$ if $\delta\le\frac12$, and $2\pi\le4\pi\delta$ otherwise. In polar coordinates about $p_i$, with $R_0^2=2\delta/(s\beta)$, each integral in \eqref{split} is at most
+\[
+\vartheta\int_0^{R_0}\Bigl(\frac\delta s-\frac{\beta R^2}2\Bigr)\dd R=\frac{\vartheta\beta R_0^3}3 .
+\]
+Therefore $|D|\le\frac23\vartheta R_0^3$, which is \eqref{B1}.
+
+\emph{Step 4: proof of \eqref{B2}.} Now write $1-2c-3t_i=-3(t_i-\delta')$, and replace $w_i$, $\delta$, $g$ by $t_i$, $\delta'$, $G_{33}$. The set $\{t_i<2\delta'\}$ is a band around the horizontal plane through $p_i$, and half of its solid angle is at most $\vartheta=2\pi\sqrt{2\delta'}$. The rest is unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Let $d=\diam\Om$ and let $a\ge b\ge s$ be the semi-axes of $E$. With $e$ the direction of the longest axis and $x_i=e\cdot q_i$ we have $\sum\alpha_ix_i=0$ and $\sum\alpha_ix_i^2=\frac13$. From $\sum\alpha_i(\max x-x_i)(x_i-\min x)\ge0$ we get $-\max x\cdot\min x\ge\frac13$, so $\max x-\min x\ge2/\sqrt3$. Since $e\cdot p_i=a\,x_i$, two contact points are at distance at least $2a/\sqrt3$. Hence
+\begin{equation}\label{ld}
+\ell=2a\le\sqrt3\,d .
+\end{equation}
+From $|\Om|\le|E|=\frac{4\pi}3abs$ and $b\le a\le\frac{\sqrt3}2d$ we get $s\ge|\Om|/(\pi d^2)$. Moreover $g\ge b^2+s^2\ge2bs\ge\sqrt3|\Om|/(\pi d)$ and $G_{33}\ge s^2$. Therefore
+\[
+\frac{\ell^5}{sg}\le\frac{9\pi^2d^8}{|\Om|^2},\qquad\frac{\ell^5}{sG_{33}}\le\frac{9\sqrt3\,\pi^3d^{11}}{|\Om|^3}.
+\]
+Inserting this in \eqref{B1} and \eqref{B2} and dividing by $|\Om|$ gives \eqref{C1} and \eqref{C2}.
+\end{proof}
+
+\begin{remark}
+If $|E\setminus\Om|>0$, then \eqref{T} says that $t_i$ has average exactly $\frac{1-2c}3$ over the gap, with respect to the positive weight in \eqref{T}. Theorem 1 of \cite{Song} is the statement that this is impossible when $\frac{1-2c}3\notin(0,1)$.
+\end{remark}
+
+\section{The field \texorpdfstring{$\Theta_\Omega$}{Theta} for \texorpdfstring{$c<0$}{c<0}}\label{sec:theta}
+From here on $c<0$ and $\Om$ is a bounded connected Lipschitz domain with uniform strain. By \eqref{red} there are an affine function $l$ and a quadratic polynomial $q$ with
+\begin{equation}\label{ql}
+w:=F\chi_\Om-l=0,\qquad\Theta_\Om:=T\chi_\Om+q=0\quad\text{in }\Om .
+\end{equation}
+Both functions are continuous, and $\Theta_\Om\in C^1(\R^3)$. Hence $w=0$ and $\Theta_\Om=|\nabla\Theta_\Om|=0$ on $\bOm$. Let $\alpha=\pd_3l$ and $Q=D^2q$. Since $\Om$ is open and $D^2T\chi_\Om=-Q$ in $\Om$, Plancherel's theorem gives
+\begin{equation}\label{Q}
+Q=\Bigl\langle\Bigl(1+\gamma\frac{\xi_3^2}{|\xi|^2}\Bigr)\frac{\xi\otimes\xi}{|\xi|^2}\Bigr\rangle,\qquad\alpha=\Bigl\langle\frac{\xi_3^2}{|\xi|^2}\Bigr\rangle,
+\end{equation}
+where $\langle\cdot\rangle$ is the average with weight $|\widehat{\chi_\Om}(\xi)|^2$. This weight is positive almost everywhere, so $0<\alpha<1$, $Q$ is positive definite, $Q\le(1+\gamma)I$ and $\tr Q=1+\gamma\alpha$.
+
+\begin{lemma}[{\cite{DY,PC12993}}]\label{lem:sign}
+The function $w$ is Lipschitz, and $\pd_3w\le0$ in $\R^3\setminus\bOm$.
+\end{lemma}
+\begin{proof}
+We follow the blow-up argument of \cite{PC12993}, with a simpler proof of the Lipschitz bound and a simpler last step. Outside $\bOm$ the function $w$ is harmonic, $\pd_3w\to-\alpha$ at infinity, and $\Delta w=\pd_3\chi_\Om$ in $\R^3$.
+
+\emph{Lipschitz bound.} The kernel $f$ of $F$ satisfies $|f(z)|\le C|z|^{-2}$ and $|D^2f(z)|\le C|z|^{-4}$. Splitting the integral at $|x-y|=2|h|$, and since $l$ is affine, we get
+\begin{equation}\label{zyg}
+|w(x+h)+w(x-h)-2w(x)|\le C|h|\qquad(x,h\in\R^3).
+\end{equation}
+Since $\Om$ is a bounded Lipschitz domain, there are $\beta\in(0,1)$ and $r_0>0$ such that for $x_0\in\pd\Om$ and $r\le r_0$ some ball $B_{\beta r}(p)$ lies in $\Om\cap B_r(x_0)$. Let $S_\varrho=\max|w|$ over $\overline{B_\varrho(p)}$. Then $S_{\beta r/2}=0$, and \eqref{zyg} with $x=p+h$ gives $S_{2\varrho}\le2S_\varrho+C\varrho$. After a fixed number of doublings, $|w|\le Cr$ in $B_{2r}(x_0)$. Now let $x\notin\bOm$ be at distance $r$ from $\pd\Om$. If $r\le r_0$, then $w$ is harmonic in $B_r(x)$ and $|w|\le Cr$ there, so $|\nabla w(x)|\le C$. If $r>r_0$, then $|\nabla w(x)|\le C$ because $|\nabla f(z)|\le C|z|^{-3}$. As $w=0$ on $\bOm$, integration along segments shows that $w$ is Lipschitz.
+
+\emph{Sign.} In a bounded component of $\R^3\setminus\bOm$ we have $w=0$ by the maximum principle. Suppose $M=\sup\pd_3w>0$ over the unbounded component. The supremum is not attained, since $\pd_3w$ would then be constant there, against its limit $-\alpha<0$. So there are $x_j$ with $\pd_3w(x_j)\to M$ and $r_j=\dist(x_j,\pd\Om)\to0$. Let $y_j\in\pd\Om$ be a nearest point and $w_j(X)=w(y_j+r_jX)/r_j$. After passing to a subsequence, the points $y_j$ lie in one boundary chart, and the rescaled boundary graphs and the uniformly Lipschitz functions $w_j$ converge locally uniformly. The limit $g$ is Lipschitz, it vanishes on one side $U$ of an entire Lipschitz graph, it is harmonic on the other side $V$, and $\Delta g=\pd_3\chi_U$. Moreover $\pd_3g\le M$ in $V$, with equality at the limit of $(x_j-y_j)/r_j$, a point of $V$ at distance $1$ from the graph. As $V$ is connected, $\pd_3g=M$ in $V$, so $\pd_3g=M\chi_V=M(1-\chi_U)$ in $\R^3$. Applying $\pd_3$ to $\Delta g=\pd_3\chi_U$ we obtain
+\[
+(M\Delta+\pd_{33})\chi_U=0\quad\text{in }\R^3 .
+\]
+After a stretching of the $x_3$-axis, $\chi_U$ is a bounded harmonic function on $\R^3$, so by Liouville's theorem it is constant almost everywhere. This is a contradiction, since $U$ and $V$ are nonempty open sets.
+\end{proof}
+
+\begin{lemma}\label{lem:sub}
+We have $\Delta\Theta_\Om=0$ in $\Om$ and $\Delta\Theta_\Om=1-\gamma\pd_3w\ge1$ in $\R^3\setminus\bOm$. The distribution $\Delta\Theta_\Om$ is a bounded function, and $\Theta_\Om$ is subharmonic in $\R^3$.
+\end{lemma}
+\begin{proof}
+From the symbol of $T$, $\Delta T\chi_\Om=-\chi_\Om-\gamma\pd_3F\chi_\Om$. Hence $\Delta\Theta_\Om=-\chi_\Om-\gamma(\alpha+\pd_3w)+\tr Q=1-\chi_\Om-\gamma\pd_3w$. By Lemma~\ref{lem:sign}, $\pd_3w$ is a bounded function, it is zero in $\Om$, and $|\pd\Om|=0$.
+\end{proof}
+
+\begin{lemma}[Nondegeneracy]\label{lem:nondeg}
+If $x_0\in\pd\Om$ and $r>0$, then $\max_{\overline{B_r(x_0)}}\Theta_\Om\ge r^2/8$.
+\end{lemma}
+\begin{proof}
+First let $x\notin\bOm$ with $\Theta_\Om(x)\ge0$, and let $h=\Theta_\Om-\frac18|\cdot-x|^2$. The maximum of $h$ over $\overline{B_r(x)}$ is at least $h(x)\ge0$. It is not attained in $\bOm$, where $h<0$, nor in $B_r(x)\setminus\bOm$, where $\Delta h\ge\frac14$. So it is attained on $\pd B_r(x)$, and there $\Theta_\Om\ge r^2/8$. Such points $x$ exist arbitrarily close to $x_0$. Otherwise, in some ball about $x_0$, $\Theta_\Om$ is negative outside $\bOm$, which is a nonempty open set because $\Om$ is a Lipschitz domain, and zero in $\bOm$. This contradicts the mean value inequality for the subharmonic function $\Theta_\Om$ at $x_0$, where $\Theta_\Om(x_0)=0$. Now let $x\to x_0$.
+\end{proof}
+
+\section{Matched ellipsoids and the focal criterion}\label{sec:match}
+\begin{lemma}\label{lem:match}
+There are a unique ellipsoid $E$ and a unique $\theta>0$ such that $\Theta_E:=T(\theta\chi_E)+q$ vanishes in $E$. Moreover $\Theta_E\ge0$ in $\R^3$. We call $E$ the \emph{matched ellipsoid} of $\Om$.
+\end{lemma}
+\begin{proof}
+By \eqref{Q}, $q$ has a unique minimum point $x_*$, so $q(x)=\frac12(x-x_*)\cdot Q(x-x_*)-M$. Since $k>0$, $q=-T\chi_\Om<0$ in $\Om$, and so $M>0$. By Lemma~\ref{lem:sect}, $\Theta_E$ vanishes in $E=\{(x-x_0)\cdot G^{-1}(x-x_0)<1\}$ if and only if
+\begin{equation}\label{match}
+x_0=x_*,\qquad\theta P_G=Q,\qquad\theta\tau_G=M .
+\end{equation}
+
+\emph{Shape.} Consider $J(G)=\Phi(G)+\tr(QG)$ on the positive definite matrices. For symmetric $X\ne0$
+\begin{equation}\label{hess}
+D^2\Phi(G)[X,X]=\frac34\int_{\Sp}\frac{m(\omega)(\omega\cdot X\omega)^2}{(\omega\cdot G\omega)^{5/2}}\dd\omega>0 ,
+\end{equation}
+so $J$ is strictly convex. Extend $\Phi$ to positive semidefinite matrices by the same integral, with values in $(0,\infty]$. By Fatou's lemma the extension is lower semicontinuous, and $J(G)\ge\tr(QG)\to\infty$ as $|G|\to\infty$. Hence $J$ has a minimiser $G_0$ among the semidefinite matrices. If $G_0$ were singular, we would have $\Phi(G_0)<\infty$ and, by monotone convergence,
+\[
+\frac{\mathrm d}{\mathrm d\epsilon}\Phi(G_0+\epsilon I)=-\frac12\int_{\Sp}\frac{m(\omega)}{(\omega\cdot G_0\omega+\epsilon)^{3/2}}\dd\omega\longrightarrow-\infty\qquad(\epsilon\to0^+),
+\]
+because $m\ge1$ and $\omega\cdot G_0\omega\le C\dist(\omega,\pm e)^2$ for a unit null vector $e$ of $G_0$, and $\dist(\cdot,e)^{-3}$ is not integrable on $\Sp$. This contradicts minimality. So $G_0$ is positive definite and is the unique solution of $\nabla\Phi(G_0)=-Q$, that is, of
+\begin{equation}\label{G0}
+Q=\theta P_{G_0},\qquad\theta=\frac{2\pi}{\sqrt{\det G_0}} .
+\end{equation}
+If $\theta P_G=Q$ for some $(G,\theta)$, choose $\lambda$ with $2\pi/\sqrt{\det(\lambda G)}=\theta$. Then $\nabla\Phi(\lambda G)=-\theta P_{\lambda G}=-Q$, so $\lambda G=G_0$. Thus the solutions of the second equation in \eqref{match} are exactly the multiples of $G_0$, all with the $\theta$ of \eqref{G0}. The third equation fixes the multiple, since $\tau_G$ is homogeneous of degree one.
+
+\emph{Sign.} By \eqref{match}, $\Theta_E$ is $\theta$ times the last term in \eqref{TE}, with $x$ replaced by $x-x_*$.
+\end{proof}
+
+\begin{lemma}\label{lem:energy}
+Let $E$ and $\theta$ be as in Lemma~\ref{lem:match}. Then
+\begin{equation}\label{energy}
+0\le\langle\theta\chi_E-\chi_\Om,\,T(\theta\chi_E-\chi_\Om)\rangle=-\int_\Om\Theta_E-\theta\int_E\Theta_\Om .
+\end{equation}
+In particular, if $\int_E\Theta_\Om\ge0$, then $\Om=E$.
+\end{lemma}
+\begin{proof}
+We have $T(\theta\chi_E-\chi_\Om)=\Theta_E-\Theta_\Om$, and $\int_E\Theta_E=\int_\Om\Theta_\Om=0$. This gives the equality, and the inequality is \eqref{pos}. If $\int_E\Theta_\Om\ge0$, the right-hand side is at most $0$ by Lemma~\ref{lem:match}, so $\theta\chi_E=\chi_\Om$ almost everywhere. Hence $\theta=1$ and $|E\triangle\Om|=0$. Two Lipschitz domains that differ by a null set are equal.
+\end{proof}
+
+\begin{lemma}\label{lem:conf}
+Let $a_1\ge a_2\ge a_3>0$, let $D_t=\operatorname{diag}\bigl(\sqrt{a_1^2+t},\sqrt{a_2^2+t},\sqrt{a_3^2+t}\bigr)$, and let $B$ be the unit ball. If $\Theta$ is continuous and subharmonic in $\R^3$, then $t\mapsto\int_B\Theta(D_tz)\dd z$ is nondecreasing on $[-a_3^2,0]$.
+\end{lemma}
+\begin{proof}
+This is a form of the classical theorem of Maclaurin on confocal ellipsoids. The integral is continuous in $t$, and by mollification we may assume that $\Theta$ is smooth. Since $z_i=-\frac12\pd_i(1-|z|^2)$, integration by parts gives for $t>-a_3^2$
+\[
+\frac{\mathrm d}{\mathrm dt}\int_B\Theta(D_tz)\dd z=\int_B\sum_i\frac{z_i\,(\pd_i\Theta)(D_tz)}{2\sqrt{a_i^2+t}}\dd z=\frac14\int_B(1-|z|^2)\,(\Delta\Theta)(D_tz)\dd z\ge0.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:focal}]
+Use principal coordinates of $E$ with the origin at its centre. Then $E=D_0B$, and the points $D_tz$ with $t=-a_3^2$ and $z\in B$ lie in the focal set of $E$, hence in $\bOm$, where $\Theta_\Om=0$. Since $\Theta_\Om$ is subharmonic by Lemma~\ref{lem:sub}, Lemma~\ref{lem:conf} gives $\int_E\Theta_\Om\ge0$, and Lemma~\ref{lem:energy} gives $\Om=E$.
+\end{proof}
+
+\section{Isolation of ellipsoids}\label{sec:iso}
+We prove Theorem~\ref{thm:iso}. In this section $C\ge1$ denotes constants that depend only on $\gamma=1/|c|$, can be chosen nondecreasing in $\gamma$, and may change from line to line. By scaling and translation we may assume $|E|=1$ and that $E=\{x\cdot G^{-1}x<1\}$ is centred at the origin. Let $a\ge b\ge s$ be its semi-axes. Then $A=2a>1$, and from $abs=\frac3{4\pi}$ and $b\le a$,
+\begin{equation}\label{axes}
+s\ge\frac1{CA^2},\qquad\frac sa\ge\frac1{CA^3} .
+\end{equation}
+Let $\eta=|E\triangle\Om|\le\kappa A^{-18}$. If $\eta=0$, the two Lipschitz domains are equal, so we may assume $0<\eta\le\frac12$. Then $\frac12\le|\Om|\le\frac32$. The \emph{depth} of $x\in E$ is $\dist(x,\pd E)$.
+
+\medskip
+\emph{Step 1: $\Om$ fills $E$ away from the boundary.} We claim that every point of $E$ of depth greater than $r_0:=C\eta^{3/10}$ belongs to $\Om$.
+
+From \eqref{kernel}, $|\nabla k(z)|\le C|z|^{-2}$ and $|D^2k(z)|\le C|z|^{-3}$. Splitting the integral at $|z-x|=2|x-y|$ and using $|\Om|\le\frac32$, we get
+\[
+|\nabla T\chi_\Om(x)-\nabla T\chi_\Om(y)|\le C|x-y|\Bigl(1+\log^+\frac1{|x-y|}\Bigr).
+\]
+Since $|Q|\le C$ by \eqref{Q}, the same bound holds for $\nabla\Theta_\Om$ if $|x-y|\le1$. Let $\varrho=2\eta^{1/3}$. A ball of radius $\varrho$ contained in $E$ has volume greater than $\eta$, so it meets $\Om$. If $\varrho>1$, then $\eta>\frac18$ and the claim holds with a large $C$, because depths are at most $s\le1$. So let $\varrho\le1$.
+
+Let $x_0\in E\setminus\Om$ have depth greater than $3r$ with $r\ge\varrho$. The ball $B_\varrho(x_0)$ meets $\Om$, so there is $x_1\in\pd\Om$ with $|x_1-x_0|\le\varrho\le r$. By Lemma~\ref{lem:nondeg} there is $y\in\overline{B_r(x_1)}$ with $\Theta_\Om(y)\ge r^2/8$. The depth of $y$ is greater than $r\ge\varrho$, so there is $z\in\Om$ with $|y-z|<\varrho$. Since $\Theta_\Om(z)=0$ and $\nabla\Theta_\Om(z)=0$, integration along the segment from $z$ to $y$ gives
+\[
+\frac{r^2}8\le\Theta_\Om(y)\le C\varrho^2\Bigl(1+\log\frac1\varrho\Bigr)\le C\eta^{3/5}.
+\]
+So $r\le C\eta^{3/10}$. Letting $3r$ increase to the depth of $x_0$, or using $\varrho\le C\eta^{3/10}$ if the depth is at most $3\varrho$, we obtain the claim.
+
+\medskip
+\emph{Step 2: the quadratic polynomials are close.} Put $\epsilon=\eta^{2/3}$. Let $q_E(x)=\frac12x\cdot P_Gx-\tau_G$, so that $T\chi_E=-q_E$ in $E$ by Lemma~\ref{lem:sect}, and let $p=q-q_E$. In $\Om\cap E$ we have $p=T(\chi_E-\chi_\Om)$. By \eqref{kernel}, and since the integral of $1/|x-y|$ over a set of volume $\eta$ is largest for a ball centred at $x$,
+\[
+|p|\le C\epsilon\quad\text{in }\Om\cap E .
+\]
+The points of $\frac12E$ have depth at least $s/2$. If $\kappa$ is small, then $r_0<s/2$ by \eqref{axes}, and $\frac12E\subset\Om$ by Step 1. So the quadratic polynomial $v\mapsto p(G^{1/2}v)$ is bounded by $C\epsilon$ on the ball $|v|<\frac12$, and its coefficients satisfy
+\begin{equation}\label{p}
+|p(0)|\le C\epsilon,\qquad|G^{1/2}\nabla p(0)|\le C\epsilon,\qquad|G^{1/2}(D^2p)G^{1/2}|\le C\epsilon .
+\end{equation}
+
+\medskip
+\emph{Step 3: the matched ellipsoid is close to $E$.} Let $E_*=\{(x-x_*)\cdot G_*^{-1}(x-x_*)<1\}$ be the matched ellipsoid of $\Om$, with factor $\theta$, and let $e=A^4\epsilon$. Then $e\le\kappa^{2/3}A^{4-12}=\kappa^{2/3}A^{-8}$, which is as small as we like if $\kappa$ is small. We claim
+\begin{equation}\label{close}
+(1-Ce)\,G\le G_*\le(1+Ce)\,G,\qquad|x_*|\le CA^5\epsilon .
+\end{equation}
+
+\emph{A change of variables.} Let $g$ be positive definite and substitute $\omega=g^{-1/2}\zeta/r$ with $\zeta\in\Sp$ and $r=|g^{-1/2}\zeta|$. Then $\mathrm d\omega=(\det g)^{-1/2}r^{-3}\dd\zeta$, $\omega\cdot g\omega=r^{-2}$ and $g^{1/2}\omega=\zeta/r$. If $\lambda_{\min}$ is the smallest eigenvalue of $g$, then $r^{-2}\ge\lambda_{\min}$. Hence, for symmetric $Y$, using $m\ge1$,
+\begin{align}
+\int_{\Sp}\frac{m(\omega)\,(\omega\cdot g^{1/2}Yg^{1/2}\omega)^2}{(\omega\cdot g\omega)^{5/2}}\dd\omega
+&=\frac1{\sqrt{\det g}}\int_{\Sp}\frac{m\,(\zeta\cdot Y\zeta)^2}{r^2}\dd\zeta\ge\frac{8\pi}{15}\,\frac{\lambda_{\min}}{\sqrt{\det g}}\,|Y|^2,\label{cv1}\\
+g^{1/2}P_gg^{1/2}&=\frac1{4\pi}\int_{\Sp}\frac{m\,\zeta\otimes\zeta}{r^2}\dd\zeta\ge\frac{\lambda_{\min}}3\,I .\label{cv2}
+\end{align}
+In \eqref{cv1} we used $\int_{\Sp}(\zeta\cdot Y\zeta)^2\dd\zeta=\frac{4\pi}{15}(2|Y|^2+(\tr Y)^2)$.
+
+\emph{Shape.} Let $g_0=\lambda_0G$ with $\sqrt{\det g_0}=2\pi$. Since $\det G=(\frac3{4\pi})^2$, $\lambda_0$ is an absolute constant, and $\nabla\Phi(g_0)=-P_{g_0}=-P_G$. For symmetric $Y$ with $|Y|\le\frac12$ let
+\[
+\psi(Y)=J\bigl(g_0^{1/2}(I+Y)g_0^{1/2}\bigr),\qquad J(G')=\Phi(G')+\tr(QG') .
+\]
+Since $\nabla J(g_0)=Q-P_G=D^2p$, the gradient of $\psi$ at $0$ is $\lambda_0G^{1/2}(D^2p)G^{1/2}$, which is at most $C\epsilon$ by \eqref{p}. For $|Y|\le\frac12$ we have $\omega\cdot g_0^{1/2}(I+Y)g_0^{1/2}\omega\le\frac32\,\omega\cdot g_0\omega$. So \eqref{hess} and \eqref{cv1} with $g=g_0$ give $D^2\psi(Y)[Z,Z]\ge s^2|Z|^2/C_0$ with some $C_0=C$. Hence for $|Y|=R\le\frac12$
+\[
+\psi(Y)-\psi(0)\ge-C\epsilon R+\frac{s^2R^2}{2C_0},
+\]
+which is positive if $R\ge C\epsilon/s^2$ with a larger $C$. By \eqref{axes}, $\epsilon/s^2\le CA^4\epsilon=Ce$, which is less than $\frac12$ if $\kappa$ is small. By convexity the minimiser $G_0$ of $J$ is $g_0^{1/2}(I+Y)g_0^{1/2}$ with $|Y|\le Ce$. Therefore
+\[
+(1-Ce)g_0\le G_0\le(1+Ce)g_0,\qquad|\theta-1|=\Bigl|\frac{2\pi}{\sqrt{\det G_0}}-1\Bigr|\le Ce .
+\]
+
+\emph{Centre and size.} By \eqref{cv2} with $g=G$ and \eqref{p}, $G^{1/2}QG^{1/2}\ge(\frac{s^2}3-C\epsilon)I\ge\frac{s^2}4I$ if $\kappa$ is small. The minimum point of $q=q_E+p$ is $x_*=-Q^{-1}\nabla p(0)$. So
+\[
+|G^{-1/2}x_*|=\bigl|(G^{1/2}QG^{1/2})^{-1}G^{1/2}\nabla p(0)\bigr|\le\frac{C\epsilon}{s^2}\le Ce ,
+\]
+and $|x_*|\le a\,|G^{-1/2}x_*|\le CA^5\epsilon$. The minimum value is
+\[
+-M=q(0)+\tfrac12\nabla p(0)\cdot x_*,\qquad\text{so}\qquad|M-\tau_G|\le C\epsilon+C\epsilon e\le C\epsilon .
+\]
+Also $\tau_G=T\chi_E(0)\ge\frac1{4\pi}\int_E|y|^{-1}\dd y\ge\frac1{4\pi a}\ge\frac1{CA}$. So $|M/\tau_G-1|\le CA\epsilon\le Ce$. Now $G_*=\lambda_*G_0$ with $\theta\lambda_*\tau_{G_0}=M$. The number $\tau_{G'}$ is the value of $T\chi_{\{x\cdot G'^{-1}x<1\}}$ at the centre. Because $k>0$, it is increasing in $G'$, so $(1-Ce)\tau_{g_0}\le\tau_{G_0}\le(1+Ce)\tau_{g_0}$, and $\tau_{g_0}=\lambda_0\tau_G$. Hence
+\[
+\lambda_*\lambda_0=\frac M{\tau_G}\cdot\frac1\theta\cdot\frac{\tau_{g_0}}{\tau_{G_0}},\qquad|\lambda_*\lambda_0-1|\le Ce,
+\]
+and the first part of \eqref{close} follows from $G_*=\lambda_*G_0$ and $g_0=\lambda_0G$.
+
+\medskip
+\emph{Step 4: the focal set of $E_*$ lies in $\Om$.} Let $g_{\min}$ be the smallest eigenvalue of $G_*$. The focal set of $E_*$ has centre $x_*$ and, relative to it, the support function $h_f(v)=(v\cdot(G_*-g_{\min}I)v)^{1/2}$, as one sees in principal coordinates. Let $h_E(v)=(v\cdot Gv)^{1/2}$ be the support function of $E$, so $s\le h_E\le a$ for $|v|=1$. Write \eqref{close} as $(1-e')G\le G_*\le(1+e')G$ with $e'=Ce$. By \eqref{axes}, $e'\le C\kappa^{2/3}A^{-8}\le s^2/(8a^2)$ if $\kappa$ is small. Then $g_{\min}\ge(1-e')s^2$ and
+\[
+h_f(v)^2\le(1+e')h_E(v)^2-(1-e')s^2\le h_E(v)^2-s^2+2e'a^2\le h_E(v)^2-\tfrac34s^2,
+\]
+so $h_f(v)\le h_E(v)-\frac{3s^2}{8a}$. Therefore every point of the focal set of $E_*$ has depth in $E$ at least
+\[
+\frac{3s^2}{8a}-|x_*| .
+\]
+By \eqref{axes}, $s^2/a\ge1/(CA^5)$. By \eqref{close}, $|x_*|\le CA^5\epsilon\le C\kappa^{2/3}A^{-7}$, and $r_0=C\eta^{3/10}\le C\kappa^{3/10}A^{-5.4}$. So the depth exceeds $r_0$ if $\kappa$ is small. By Step 1 the focal set of $E_*$ is contained in $\Om$, and Theorem~\ref{thm:focal} gives $\Om=E_*$.
+
+The conditions on $\kappa$ involve only the constants $C$. These are nondecreasing in $\gamma=1/|c|$, so $\kappa$ can be chosen nondecreasing in $|c|$. This proves Theorem~\ref{thm:iso}. \qed
+
+\section{Beyond \texorpdfstring{$c=-1$}{c=-1}}\label{sec:past}
+\begin{proof}[Proof of Theorem~\ref{thm:past}]
+Since $\Lambda>1$, taking $\varepsilon_0\le\frac12$ gives $-1<c<-\frac12$, and Theorem~\ref{thm:iso} holds with $\kappa=\kappa(-\frac12)$. Let $E$ be the enclosing ellipsoid of $\Om$. By \eqref{ld} and $|E|\ge|\Om|$,
+\[
+A=\frac{\diam E}{|E|^{1/3}}\le\sqrt3\,\Lambda .
+\]
+By Theorem~\ref{thm:gap}, $|E\setminus\Om|\le C_1\Lambda^{12}(\frac23(1+c))^{5/2}|\Om|\le C_1\Lambda^{12}(1+c)^{5/2}|E|$. This is at most $\kappa A^{-18}|E|$ if
+\[
+C_1(1+c)^{5/2}\le\kappa\,3^{-9}\Lambda^{-12-18}=\kappa\,3^{-9}\Lambda^{-30} ,
+\]
+that is, if $1+c\le\varepsilon_0\Lambda^{-12}$ with $\varepsilon_0=\min\{\frac12,(3^{-9}\kappa/C_1)^{2/5}\}$. Then $\Om$ is an ellipsoid by Theorem~\ref{thm:iso}.
+\end{proof}
+
+\begin{remark}
+If a bound $\Lambda\le\Lambda_0$ were known for all non-ellipsoidal Lipschitz inclusions with uniform strain and, say, $-1<c\le-\frac12$, then Theorem~\ref{thm:past} would settle the conjecture on the whole interval $-1<c<-1+\varepsilon_0\Lambda_0^{-12}$. Such a bound is among the candidate results announced in \cite[\texttt{negative\_reduction.md}]{DY}, see Section~\ref{sec:prior}; we do not use it.
+\end{remark}
+
+\begin{remark}
+By Lemma~\ref{lem:energy}, for $c<0$ the whole conjecture would follow from $\int_E\Theta_\Om\ge0$, where $E$ is the matched ellipsoid. We know that $\Theta_\Om$ is subharmonic, vanishes on $\bOm$ and is positive near infinity. We do not know how to exclude that it is negative in a part of $E$ away from $\Om$.
+\end{remark}
+
+\section{Formal verification}\label{sec:lean}
+Theorems~\ref{thm:gap}, \ref{thm:iso}, \ref{thm:past} and \ref{thm:focal} and Lemma~\ref{lem:match} have been proved in Lean~4 with Mathlib and LeanSolid~\cite{leansolid}, starting from the weak equation of elastostatics. The proofs use the 22 files that accompany \cite{Song} and only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean, Theorem~\ref{thm:gap} is stated for every closed ellipsoid of least volume, and one is shown to exist; its uniqueness, which is classical, is not proved there. The focal set is defined as the intersection of the closed ellipsoids confocal with $E$, and this is proved to be the set described after Theorem~\ref{thm:focal}. Some steps differ from the text, for example the positivity of $Q$, which is obtained without the Fourier transform. The proofs of Lemmas~\ref{lem:sign} and \ref{lem:conf} given above were found, in essence, during the formalisation. Several ingredients of the proofs were also tested numerically on randomly chosen ellipsoids (script \texttt{check\_open\_range.py}). The Lean files and the script are available at \url{https://github.com/ssong26/Eshelby_Open_Range}.
+
+\section*{Human and AI contributions}
+The author chose the problem and the direction of the work. The mathematics was found by Claude Opus 5.6 (Anthropic), which also searched the literature, wrote the numerical checks and the new Lean proofs, and drafted the manuscript. Separate sessions of the same model reviewed the manuscript; they improved the exponents in Theorems~\ref{thm:gap}--\ref{thm:past} and corrected the account of earlier work. Reviews by the same model may share its blind spots. A different system, GPT-6.3 Astra Light (OpenAI), used through Codex, tested an earlier version of the manuscript, without checking the literature. It found no counterexample and no error in the theorems, proposed the present proof of Lemma~\ref{lem:sect}, and weakened the hypothesis of Theorem~\ref{thm:focal} from $\Om$ to $\bOm$. The author, assisted by Codex and by Gemini Neon (Google), compared the Lean statements with the theorems of the paper item by item; the Lean proofs themselves were checked by Lean and not read line by line. Gemini Neon also read the Lean source files and the present version of the manuscript and reported no error; it did not compile the files. The author read the manuscript for its overall logic and for the accuracy of its claims, and stress-tested the results. The author did not check the symbolic calculations in detail. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{ACKLM} H.~Ammari, Y.~Capdeboscq, H.~Kang, H.~Lee, G.~W.~Milton, H.~Zribi, Progress on the strong Eshelby's conjecture and extremal structures for the elastic moment tensor, \emph{J. Math. Pures Appl.} 94 (2010) 93--106. \href{https://doi.org/10.1016/j.matpur.2010.01.003}{doi:10.1016/j.matpur.2010.01.003}.
+\bibitem{DY} dawn-yearn, \emph{strong-eshelby-conjecture}, public research notes, commit \texttt{1af5e3d} of 29 December 2026. \url{https://github.com/dawn-yearn/strong-eshelby-conjecture}. Files cited: \texttt{AXISYMMETRIC\_RIGIDITY.md}; \texttt{CAPACITY\_INERTIA.md} (directory \texttt{research/20261226\_geometry}); \texttt{local\_all.md} and \texttt{negative\_reduction.md} (directory \texttt{research/20261228\_principal}).
+\bibitem{Eshelby} J.~D.~Eshelby, The determination of the elastic field of an ellipsoidal inclusion, and related problems, \emph{Proc. R. Soc. A} 241 (1957) 376--396. \href{https://doi.org/10.1098/rspa.1957.0133}{doi:10.1098/rspa.1957.0133}.
+\bibitem{KM} H.~Kang, G.~W.~Milton, Solutions to the P\'olya--Szeg\H{o} conjecture and the weak Eshelby conjecture, \emph{Arch. Rational Mech. Anal.} 188 (2008) 93--116. \href{https://doi.org/10.1007/s00205-007-0087-z}{doi:10.1007/s00205-007-0087-z}.
+\bibitem{leansolid}
+S.~Song,
+\emph{LeanSolid (Version 1.0.0)} [Computer software],
+Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25169111}. The formalisation uses the later commit \texttt{004f152} of \url{https://github.com/AI4Solid/LeanSolid}.
+\bibitem{Liu} L.~P.~Liu, Solutions to the Eshelby conjectures, \emph{Proc. R. Soc. A} 464 (2008) 573--594. \href{https://doi.org/10.1098/rspa.2007.0219}{doi:10.1098/rspa.2007.0219}.
+\bibitem{PC12993} Y.~Ma, Directional convexity for single-loading Eshelby inclusions (partial solution to PC-90197), Physics Commons, 29 December 2026, status ``AI-checked''. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/12993}.
+\bibitem{Ni} B.~Ni, Quantitative Eshelby stability: local and finite-shape theory through AI-assisted mechanics, preprint, \href{https://arxiv.org/abs/2610.13400}{arXiv:2610.13400} (2026).
+\bibitem{PC2429} Q.~Qian, Conditional ellipsoid-matched rigidity (partial solution to PC-90197), Physics Commons, 17 December 2026, status ``AI-checked''. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2429}.
+\bibitem{Song} S.~Song, A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values, preprint, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25554554}{doi:10.5281/zenodo.25554554}.
+\bibitem{YHW} T.~Yuan, K.~Huang, J.~Wang, A constrained proof of the strong version of the Eshelby conjecture for three-dimensional isotropic media, \emph{Acta Mech. Sin.} 39 (2023) 422064. \href{https://doi.org/10.1007/s10409-023-22064-x}{doi:10.1007/s10409-023-22064-x}.
+\bibitem{PC2021} X.~Zhang, Z.~Cui, Problem PC-90197, Physics Commons, 17 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2021}.
+\bibitem{PC2398} X.~Zhang, Z.~Cui, Single-loading stability near spheroids and generic ellipsoids (partial solution to PC-90197), Physics Commons, 17 December 2026, status ``AI-checked''. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2398}.
+\end{thebibliography}
+\end{document}
